@@ -22,6 +22,13 @@
         <li><a href="/organizations" class="block rounded-md px-3 py-2 hover:bg-teal-700">Organizations</a></li>
         <li><a href="/projects" class="block rounded-md px-3 py-2 hover:bg-teal-700">Projects</a></li>
         <li><a href="/categories" class="block rounded-md px-3 py-2 hover:bg-teal-700">Categories</a></li>
+    <% if (isLoggedIn) { %>
+        <li><a href="/dashboard" class="font-medium hover:underline">My Dashboard</a></li>
+        <li><a href="/logout" class="rounded-lg border border-white/40 px-3 py-1.5 font-medium hover:bg-white/10">Logout</a></li>
+    <% } else { %>
+        <li><a href="/login" class="font-medium hover:underline">Login</a></li>
+        <li><a href="/register" class="rounded-lg bg-white px-3 py-1.5 font-medium text-teal-800 hover:bg-teal-50">Register</a></li>
+    <% } %>
       </ul>
     </details>
 
@@ -31,6 +38,13 @@
       <li><a href="/organizations" class="rounded-md px-3 py-2 font-medium hover:bg-teal-700">Organizations</a></li>
       <li><a href="/projects" class="rounded-md px-3 py-2 font-medium hover:bg-teal-700">Projects</a></li>
       <li><a href="/categories" class="rounded-md px-3 py-2 font-medium hover:bg-teal-700">Categories</a></li>
+  <% if (isLoggedIn) { %>
+      <li><a href="/dashboard" class="font-medium hover:underline">My Dashboard</a></li>
+      <li><a href="/logout" class="rounded-lg border border-white/40 px-3 py-1.5 font-medium hover:bg-white/10">Logout</a></li>
+  <% } else { %>
+      <li><a href="/login" class="font-medium hover:underline">Login</a></li>
+      <li><a href="/register" class="rounded-lg bg-white px-3 py-1.5 font-medium text-teal-800 hover:bg-teal-50">Register</a></li>
+  <% } %>
     </ul>
   </nav>
       <% const messages = flash(); %>

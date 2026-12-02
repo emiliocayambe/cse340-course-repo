@@ -19,6 +19,7 @@
     "watch:css": "tailwindcss -i ./src/css/input.css -o ./public/css/main.css --watch"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
