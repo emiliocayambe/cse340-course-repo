@@ -47,16 +47,16 @@ const showProjectsPage = async (req, res) => {
   const projects = await getAllProjects(5);
 
   // to show the projects that the user has volunteered for, if they are logged in
-  let volunteeredProjects = [];
+  let volunteerProjectIds = [];
   if (req.session.user) {
-    const volunteeredProjects = await getProjectsByVolunteer(req.session.user.user_id);
-    volunteerProjectsIds = volunteeredProjects.map((p) => p.project_id);
+    const volunteeredProjects = await getProjectsByVolunteer(
+      req.session.user.user_id,
+    );
+    volunteerProjectIds = volunteeredProjects.map((p) => p.project_id);
   }
   const title = "Service Projects";
-  res.render("projects", { title, projects, volunteeredProjectsIds });
-}
- 
-
+  res.render("projects", { title, projects, volunteerProjectIds });
+};
 
 const showProjectDetailsPage = async (req, res) => {
   const projectId = req.params.id;
