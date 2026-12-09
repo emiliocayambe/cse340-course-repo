@@ -1,8 +1,4 @@
-import {
-  addVolunteer,
-  removeVolunteer,
-  getProjectsByVolunteer,
-} from "../models/volunteer.js";
+import { addVolunteer, removeVolunteer } from "../models/volunteer.js";
 
 const volunteerForProject = async (req, res) => {
   const userId = req.session.user.user_id;
@@ -25,7 +21,12 @@ const volunteerForProject = async (req, res) => {
 const unvolunteerFromProject = async (req, res) => {
   const userId = req.session.user.user_id;
   const projectId = req.params.id || req.body.project_id;
-  const redirectTo = req.body.redirectTo || `/project/${projectId}`;
+  const redirectTo =
+    typeof req.body.redirectTo === "string" &&
+    req.body.redirectTo.startsWith("/") &&
+    !req.body.redirectTo.startsWith("//")
+      ? req.body.redirectTo
+      : `/project/${projectId}`;
 
   try {
     await removeVolunteer(userId, projectId);
