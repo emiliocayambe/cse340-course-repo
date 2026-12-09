@@ -13,15 +13,26 @@
   <ul class="grid gap-6 md:grid-cols-3">
 
   <% projects.forEach(project => { %>
-    <li class="rounded-xl border-t-4 border-teal-700 bg-white p-6 shadow-sm">
-      <h3 class="mb-2 text-lg font-semibold"><a href="/project/<%= project.project_id %>">
-          <%= project.title %>
-        </a></h3>
-      <p class="text-slate-700"><%= project.description %></p>
-      <p class="text-sm text-slate-600">
-  <%= new Date(project.date).toLocaleDateString() %> ·
-  <a class="text-teal-700 underline hover:text-teal-900" href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
-</p>
+    <li
+      class="relative rounded-xl border-t-4 bg-white p-6 shadow-sm <%= volunteerProjectIds.includes(project.project_id) ? 'border-amber-500 ring-1 ring-amber-200' : 'border-teal-700' %>">
+      <% if (volunteerProjectIds.includes(project.project_id)) { %>
+        <span
+          class="mb-3 inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+          ✓ You're volunteering
+        </span>
+        <% } %>
+          <h3 class="mb-2 text-lg font-semibold"><a href="/project/<%= project.project_id %>">
+              <%= project.title %>
+            </a></h3>
+          <p class="text-slate-700">
+            <%= project.description %>
+          </p>
+          <p class="text-sm text-slate-600">
+            <%= new Date(project.date).toLocaleDateString() %> ·
+              <a class="text-teal-700 underline hover:text-teal-900" href="/organization/<%= project.organization_id %>">
+                <%= project.organization_name %>
+              </a>
+          </p>
     </li>
   <% }); %>
   </ul>

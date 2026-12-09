@@ -7,7 +7,10 @@ import {
 import { getCategoriesByProjectId } from "../models/categories.js";
 import { getAllOrganizations } from "../models/organizations.js";
 import { validationResult, body } from "express-validator";
-import { isUserVolunteering } from "../models/volunteer.js";
+import {
+  isUserVolunteering,
+  getProjectsByVolunteer,
+} from "../models/volunteer.js";
 
 const projectValidation = [
   body("title")
@@ -42,9 +45,18 @@ const projectValidation = [
 
 const showProjectsPage = async (req, res) => {
   const projects = await getAllProjects(5);
+
+  // to show the projects that the user has volunteered for, if they are logged in
+  let volunteeredProjects = [];
+  if (req.session.user) {
+    const volunteeredProjects = await getProjectsByVolunteer(req.session.user.user_id);
+    volunteerProjectsIds = volunteeredProjects.map((p) => p.project_id);
+  }
   const title = "Service Projects";
-  res.render("projects", { title, projects });
-};
+  res.render("projects", { title, projects, volunteeredProjectsIds });
+}
+ 
+
 
 const showProjectDetailsPage = async (req, res) => {
   const projectId = req.params.id;
