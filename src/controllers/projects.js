@@ -55,7 +55,7 @@ const showProjectDetailsPage = async (req, res) => {
     isVolunteer = await isUserVolunteering(req.session.user.user_id, projectId);
   }
   const title = "Project Details";
-  res.render("project", { title, projectDetails, categories });
+  res.render("project", { title, projectDetails, categories, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {
