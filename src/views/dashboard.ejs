@@ -27,39 +27,7 @@
         <dd class="break-all text-slate-800"><%= email %></dd>
       </div>
     </dl>
-    
         <div class="mt-8 border-t border-slate-100 pt-6">
-      <h3 class="mb-4 text-lg font-semibold text-slate-800">My Volunteer Projects</h3>
-
-      <% if (volunteerProjects.length > 0) { %>
-        <ul class="space-y-3">
-          <% volunteerProjects.forEach(project => { %>
-            <li class="flex flex-col gap-3 rounded-lg border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <a href="/project/<%= project.project_id %>"
-                   class="font-semibold text-teal-800 hover:underline"><%= project.title %></a>
-                <p class="text-sm text-slate-500">
-                  <%= project.organization_name %> · <%= project.location %> · <%= new Date(project.date).toLocaleDateString() %>
-                </p>
-              </div>
-              <form action="/unvolunteer/<%= project.project_id %>" method="POST" class="shrink-0">
-                <input type="hidden" name="redirectTo" value="/dashboard" />
-                <button type="submit"
-                        class="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50">
-                  Remove
-                </button>
-              </form>
-            </li>
-          <% }) %>
-        </ul>
-      <% } else { %>
-        <p class="rounded-lg bg-slate-50 p-4 text-slate-600">
-          You haven't volunteered for any projects yet.
-          <a href="/projects" class="font-medium text-teal-800 hover:underline">Browse projects</a>
-        </p>
-      <% } %>
-    </div>
-    <div class="mt-8 border-t border-slate-100 pt-6">
       <h3 class="mb-4 text-lg font-semibold text-slate-800">My Volunteer Projects</h3>
 
       <% if (volunteerProjects.length > 0) { %>
