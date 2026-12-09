@@ -19,13 +19,13 @@ const volunteerForProject = async (req, res) => {
     );
   }
 
-  res.redirect(`/projects/${projectId}`);
+  res.redirect(`/project/${projectId}`);
 };
 
 const unvolunteerFromProject = async (req, res) => {
   const userId = req.session.user.user_id;
   const projectId = req.params.id || req.body.project_id;
-  const redirectTo = req.body.redirectTo || `/projects/${projectId}`;
+  const redirectTo = req.body.redirectTo || `/project/${projectId}`;
 
   try {
     await removeVolunteer(userId, projectId);

@@ -42,6 +42,11 @@ import {
   showUsersPage,
 } from "./controllers/users.js";
 
+import {
+  volunteerForProject,
+  unvolunteerFromProject,
+} from "./controllers/volunteer.js";
+
 import { testErrorPage } from "./controllers/errors.js";
 
 const router = express.Router();
@@ -146,5 +151,9 @@ router.get("/logout", processLogout);
 
 // Protected dashboard route
 router.get("/dashboard", requireLogin, showDashboard);
+
+// Volunteer routes
+router.post("/volunteer/:id", requireLogin, volunteerForProject);
+router.post("/unvolunteer/:id", requireLogin, unvolunteerFromProject);
 
 export default router;
